@@ -24,6 +24,7 @@ class AppStorage ( private val context: Context) {
         }
     }
 
+    // 4 - Answer
     val appPreferenceFlow: Flow<AppPreferences> = context.dataStore.data
         .map { preferences ->
             val userName = preferences[PreferencesKeys.USERNAME] ?: ""
@@ -32,9 +33,24 @@ class AppStorage ( private val context: Context) {
             AppPreferences(userName, highScore, darkMode)
         }
 
+    // 3 - Answer
     suspend fun saveUsername(username: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.USERNAME] = username
+        }
+    }
+
+    // 1 - Answer
+    suspend fun saveHighScore(score: Int) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.HIGHSCORE] = score
+        }
+    }
+
+    // 1 - Answer
+    suspend fun setDarkMode(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.DARK_MODE] = enabled
         }
     }
 
